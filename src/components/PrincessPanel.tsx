@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Heart, Sparkles, MessageCircle, Utensils, Music, Gift, Award, Star } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/audio';
-import { SNOW_WHITE_DIALOGUES } from '../data/gameData';
+import { PRINCESS_DIALOGUES } from '../data/gameData';
 
-interface SnowWhitePanelProps {
+interface PrincessPanelProps {
   friendshipLv: number;
   friendshipExp: number;
   pieCount: number;
@@ -17,7 +17,7 @@ interface SnowWhitePanelProps {
   onRecoverStamina: (amount: number) => void;
 }
 
-export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
+export const PrincessPanel: React.FC<PrincessPanelProps> = ({
   friendshipLv,
   friendshipExp,
   pieCount,
@@ -30,14 +30,14 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
   onRecoverStamina,
 }) => {
   const [currentDialogue, setCurrentDialogue] = useState<string>(
-    '「你好，親愛的星谷守護者！今天天氣真好，要和我一起在城堡花園散步，或是聽聽小矮人們在礦坑的新發現嗎？」'
+    '「你好，親愛的星谷守護者！今天天氣真好，要和我一起在城堡花園散步，或是聽聽地精礦工們在礦坑的新發現嗎？」'
   );
   const [isSinging, setIsSinging] = useState<boolean>(false);
   const [showMilestones, setShowMilestones] = useState<boolean>(false);
 
   const handleTalk = () => {
     sounds.play('heart');
-    const available = SNOW_WHITE_DIALOGUES.filter((d) => d.minLv <= friendshipLv);
+    const available = PRINCESS_DIALOGUES.filter((d) => d.minLv <= friendshipLv);
     const chosen = available[Math.floor(Math.random() * available.length)];
     setCurrentDialogue(chosen.text);
     onAddExp(20, '溫馨交談');
@@ -90,7 +90,7 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
 
     onRecoverStamina(35);
     setCurrentDialogue(
-      '🎶 你和白雪公主一起哼唱著經典口哨旋律，小青鳥展翅在肩頭起舞，微風拂面，體力恢復了 35 點！'
+      '🎶 你和莉雅公主一起哼唱著星谷搖籃曲，小瓢蟲在肩頭跳起舞，微風拂面，體力恢復了 35 點！'
     );
 
     setTimeout(() => {
@@ -99,18 +99,18 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
   };
 
   const milestones = [
-    { lv: 1, title: '初識星谷守護者', reward: '解鎖七矮人礦坑同行', unlocked: friendshipLv >= 1 },
-    { lv: 2, title: '小木屋的茶話會', reward: '萬事通贈送 150 星光幣', unlocked: friendshipLv >= 2 },
+    { lv: 1, title: '初識星谷守護者', reward: '解鎖地精礦坑同行', unlocked: friendshipLv >= 1 },
+    { lv: 2, title: '小木屋的茶話會', reward: '書書贈送 150 星光幣', unlocked: friendshipLv >= 2 },
     { lv: 3, title: '森林生靈的信賴', reward: '解鎖【水晶天鵝噴泉】購買權', unlocked: friendshipLv >= 3 },
     { lv: 4, title: '甜蜜工坊秘方', reward: '解鎖【皇家彩虹星雲蛋糕】傳奇配方', unlocked: friendshipLv >= 4 },
     { lv: 5, title: '真摯的知心好友', reward: '獲贈【金色蘋果神樹】紀念飾品', unlocked: friendshipLv >= 5 },
-    { lv: 7, title: '星谷永恆守護誓約', reward: '七矮人全體採礦額外產出 +20%', unlocked: friendshipLv >= 7 },
-    { lv: 10, title: '純潔與真愛之冕', reward: '星谷至高無上徽章與傳奇白雪雕像', unlocked: friendshipLv >= 10 },
+    { lv: 7, title: '星谷永恆守護誓約', reward: '七地精全體採礦額外產出 +20%', unlocked: friendshipLv >= 7 },
+    { lv: 10, title: '星谷寶石之冕', reward: '星谷至高無上徽章與傳奇公主雕像', unlocked: friendshipLv >= 10 },
   ];
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto">
-      {/* Snow White Character Stage */}
+      {/* Princess Lira character stage */}
       <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-indigo-950/90 via-slate-900/90 to-purple-950/90 border border-amber-400/30 p-6 md:p-8 shadow-2xl backdrop-blur-md">
         {/* Fairy Tale Ornamental Background Glow */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -121,24 +121,24 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
           <div className="relative group mb-4">
             <div className="w-32 h-32 md:w-36 md:h-36 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-rose-300 to-yellow-200 shadow-xl shadow-amber-500/20 animate-pulse">
               <div className="w-full h-full rounded-full bg-gradient-to-b from-rose-100 via-amber-50 to-pink-100 flex flex-col items-center justify-center border-2 border-white/60 relative overflow-hidden">
-                {/* Stylized Storybook Snow White Avatar */}
+                {/* Princess Lira avatar */}
                 <div className="text-5xl md:text-6xl select-none transform transition-transform group-hover:scale-110 duration-300">
-                  👸🏻
+                  👑
                 </div>
                 <div className="absolute bottom-2 text-[10px] tracking-wider text-rose-800 font-bold bg-white/80 px-2 py-0.5 rounded-full shadow-xs">
-                  SNOW WHITE
+                  PRINCESS LIRA
                 </div>
               </div>
             </div>
 
-            {/* Floating Bluebird Mascot */}
+            {/* Floating firefly mascot */}
             <div
               className={`absolute -top-1 -right-2 text-2xl select-none transition-transform duration-500 ${
                 isSinging ? 'animate-bounce scale-125' : 'hover:rotate-12'
               }`}
-              title="森林小青鳥"
+              title="寶石小瓢蟲"
             >
-              🐦
+              🐞
             </div>
             {/* Sparkle badge */}
             <div className="absolute -bottom-1 -left-1 text-xl select-none">
@@ -148,10 +148,10 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
 
           {/* Name & Title */}
           <h2 className="font-['Cinzel',_serif] text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-100">
-            白雪公主 (Snow White)
+            莉雅公主 (Princess Lira)
           </h2>
           <p className="text-xs md:text-sm text-slate-300 mt-1 max-w-md">
-            迪士尼星谷中最純真溫暖的公主 · 森林生靈與七個小矮人的守護摯友
+            星谷王國愛笑的寶石公主 · 森林生靈與七位地精礦工的好朋友
           </p>
 
           {/* Level Progress */}
@@ -210,7 +210,7 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
               className="flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-xl bg-gradient-to-b from-teal-600 to-teal-800 text-white font-medium hover:from-teal-500 hover:to-teal-700 shadow-md shadow-teal-900/40 border border-teal-400/30 transition-all hover:scale-[1.02] cursor-pointer"
             >
               <Music className="w-5 h-5 text-teal-200" />
-              <span className="text-xs md:text-sm font-semibold">與青鳥哼唱</span>
+              <span className="text-xs md:text-sm font-semibold">與瓢蟲哼唱</span>
               <span className="text-[11px] text-teal-200 font-mono">+35 體力</span>
             </button>
 
@@ -234,7 +234,7 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
                     背包裡有傳奇【皇家彩虹星雲蛋糕】！
                   </div>
                   <div className="text-[11px] text-pink-300">
-                    送給白雪公主可獲得極致好評與巨額獎勵
+                    送給莉雅公主可獲得極致好評與巨額獎勵
                   </div>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export const SnowWhitePanel: React.FC<SnowWhitePanelProps> = ({
           <div className="flex items-center gap-2 mb-4">
             <Gift className="w-5 h-5 text-amber-400" />
             <h3 className="font-['Cinzel',_serif] text-base md:text-lg font-bold text-slate-100">
-              白雪公主的好感特權與羈絆進度
+              莉雅公主的好感特權與羈絆進度
             </h3>
           </div>
           <div className="space-y-3">

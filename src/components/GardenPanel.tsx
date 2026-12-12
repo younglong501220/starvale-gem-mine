@@ -45,7 +45,7 @@ export const GardenPanel: React.FC<GardenPanelProps> = ({
   let tierName = '林間清幽花圃';
   if (totalHarmony >= 200) tierName = '皇家夢幻童話聖殿';
   else if (totalHarmony >= 120) tierName = '璀璨水晶玫瑰莊園';
-  else if (totalHarmony >= 60) tierName = '典雅白雪花園';
+  else if (totalHarmony >= 60) tierName = '典雅晶雪花園';
 
   const handleSlotClick = (index: number) => {
     const existingDecorId = gardenSlots[index];
@@ -81,7 +81,7 @@ export const GardenPanel: React.FC<GardenPanelProps> = ({
     });
 
     const item = DECOR_ITEMS.find((d) => d.id === decorId);
-    showToast(`成功在花園擺放【${item ? item.name : '家具'}】！白雪公主好感度 +15`);
+    showToast(`成功在花園擺放【${item ? item.name : '家具'}】！莉雅公主好感度 +15`);
     setSelectedSlotForPlacement(null);
   };
 
@@ -107,7 +107,7 @@ export const GardenPanel: React.FC<GardenPanelProps> = ({
         {/* Castle Garden Backdrop */}
         <div
           className="absolute inset-0 bg-cover bg-center -z-10"
-          style={{ backgroundImage: `url('/src/assets/images/castle_garden_fairytale_1790692318717.jpg')` }}
+          style={{ backgroundImage: 'radial-gradient(circle at 30% 20%, rgba(253,224,71,0.35), transparent 45%), linear-gradient(160deg, #14532d 0%, #166534 40%, #0f766e 100%)' }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/40 -z-10" />
 
@@ -117,7 +117,7 @@ export const GardenPanel: React.FC<GardenPanelProps> = ({
               ROYAL CASTLE COURTYARD
             </span>
             <h2 className="font-['Cinzel',_serif] text-xl md:text-2xl font-bold text-amber-200">
-              白雪公主的城堡後花園布置
+              莉雅公主的城堡後花園布置
             </h2>
             <p className="text-xs md:text-sm text-slate-300 mt-1">
               點擊空地擺放家具，點擊已擺放家具可一鍵收回背包。打造專屬於你的夢幻仙境！

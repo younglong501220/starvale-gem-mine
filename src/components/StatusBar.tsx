@@ -82,7 +82,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1 text-rose-400 font-semibold">
               <Heart className="w-4 h-4 fill-rose-400" />
-              <span>白雪好感</span>
+              <span>莉雅好感</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="font-semibold text-rose-300">Lv.{friendshipLv}</span>
@@ -102,7 +102,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
         {/* Right Active Dwarf Companion */}
         <div className="flex items-center gap-2 text-xs bg-slate-800/60 px-3 py-1 rounded-lg border border-slate-700/50">
           <UserCheck className="w-3.5 h-3.5 text-amber-400" />
-          <span className="text-slate-400">同行矮人夥伴:</span>
+          <span className="text-slate-400">同行地精夥伴:</span>
           <span className="text-base leading-none">{activeDwarf.icon}</span>
           <span className="font-semibold text-slate-200">{activeDwarf.name}</span>
           <span className="text-slate-500 hidden md:inline">({activeDwarf.skillName})</span>

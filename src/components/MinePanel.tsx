@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { Dwarf, GemType } from '../types/game';
 import { DWARFS, GEMS } from '../data/gameData';
 import { sounds } from '../utils/audio';
+import mineCaveImg from '../assets/images/gem_mine_cave.jpg';
 
 interface MinePanelProps {
   stamina: number;
@@ -49,10 +50,10 @@ export const MinePanel: React.FC<MinePanelProps> = ({
     // Stamina cost calculation
     let cost = 10;
     if (activeDwarf.bonus === 'stamina') {
-      cost = 5; // Grumpy half cost
+      cost = 5; // Flint half cost
     }
 
-    // Sleepy energy restore chance
+    // Pillow energy restore chance
     let isFreeStrike = false;
     if (activeDwarf.bonus === 'energy_restore' && Math.random() < 0.3) {
       isFreeStrike = true;
@@ -62,7 +63,7 @@ export const MinePanel: React.FC<MinePanelProps> = ({
 
     if (!isFreeStrike && stamina < cost) {
       sounds.play('crit');
-      setMineLog('⚠️ 體力不足！請吃一塊星光蘋果派，或請白雪公主一起唱歌恢復體力！');
+      setMineLog('⚠️ 體力不足！請吃一塊星光蘋果派，或請莉雅公主一起唱歌恢復體力！');
       return;
     }
 
@@ -75,7 +76,7 @@ export const MinePanel: React.FC<MinePanelProps> = ({
 
     // Rarity table
     if (activeDwarf.bonus === 'rare') {
-      // Doc bonus
+      // Quill bonus
       if (roll < 0.05) pickedGem = 'prismatic';
       else if (roll < 0.22) pickedGem = 'diamond';
       else if (roll < 0.40) pickedGem = 'amethyst';
@@ -97,7 +98,7 @@ export const MinePanel: React.FC<MinePanelProps> = ({
     let amount = 1;
     if (activeDwarf.bonus === 'double' && Math.random() < 0.4) {
       amount = 2;
-      addFloating('🤪 糊塗蛋幸運 x2 掉落！', '#a3e635');
+      addFloating('🎈 泡泡幸運 x2 掉落！', '#a3e635');
     }
 
     // Happy bonus coins
@@ -105,11 +106,11 @@ export const MinePanel: React.FC<MinePanelProps> = ({
     if (activeDwarf.bonus === 'coin') {
       bonusCoins = Math.floor(Math.random() * 15) + 15;
       sounds.play('coin');
-      addFloating(`😄 開心果 +${bonusCoins} 星光幣`, '#fde047');
+      addFloating(`🎵 哼哼 +${bonusCoins} 星光幣`, '#fde047');
     }
 
-    // Sneezy charge
-    const chargeGain = activeDwarf.id === 'sneezy' ? 25 : 12;
+    // Boomer blast charge
+    const chargeGain = activeDwarf.id === 'dusty' ? 25 : 12;
     onSetSneezyCharge((prev) => Math.min(100, prev + chargeGain));
 
     // Sound
@@ -139,7 +140,7 @@ export const MinePanel: React.FC<MinePanelProps> = ({
     setCombo(newCombo);
 
     let logMessage = `⛏️ 敲擊礦石！獲得了 【${amount} 顆 ${gemData.name} ${gemData.symbol}】！`;
-    if (bonusCoins > 0) logMessage += ` (開心果額外為你收集了 ${bonusCoins} 星光幣🪙)`;
+    if (bonusCoins > 0) logMessage += ` (哼哼額外為你收集了 ${bonusCoins} 星光幣🪙)`;
     setMineLog(logMessage);
 
     onMineGem(pickedGem, amount, cost, bonusCoins);
@@ -164,8 +165,8 @@ export const MinePanel: React.FC<MinePanelProps> = ({
     ];
 
     onSneezeBlast(blastGems);
-    setMineLog('🤧 轟隆！噴嚏精的驚天巨響震碎整座礦脈壁！崩落了傳奇鑽石與珍奇寶石群！');
-    addFloating('💥 震地噴嚏連鎖大爆發！', '#fb923c');
+    setMineLog('🧨 轟隆！轟轟的爆破震碎整座礦脈壁！崩落了傳奇鑽石與珍奇寶石群！');
+    addFloating('💥 礦脈爆破連鎖大爆發！', '#fb923c');
   };
 
   return (
@@ -175,10 +176,10 @@ export const MinePanel: React.FC<MinePanelProps> = ({
         <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
           <div>
             <h3 className="font-['Cinzel',_serif] text-base md:text-lg font-bold text-amber-200">
-              選擇同行的小矮人夥伴 (The Seven Dwarfs)
+              選擇同行的地精礦工 (Seven Gnome Miners)
             </h3>
             <p className="text-xs text-slate-400">
-              每位小矮人都擁有獨一無二的採礦專長與加成效果
+              每位地精礦工都擁有獨一無二的採礦專長與加成效果
             </p>
           </div>
           <div className="text-xs text-slate-400">
@@ -186,7 +187,7 @@ export const MinePanel: React.FC<MinePanelProps> = ({
           </div>
         </div>
 
-        {/* 7 Dwarfs Horizontal Grid */}
+        {/* 7 gnome miners grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
           {DWARFS.map((dwarf) => {
             const isSelected = dwarf.id === selectedDwarfId;
@@ -228,7 +229,7 @@ export const MinePanel: React.FC<MinePanelProps> = ({
         {/* Cave Image Background with Scrim */}
         <div
           className="absolute inset-0 bg-cover bg-center -z-10"
-          style={{ backgroundImage: `url('/src/assets/images/gem_mine_cave_1790692295627.jpg')` }}
+          style={{ backgroundImage: `url(${mineCaveImg})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/40 -z-10" />
 
@@ -251,11 +252,11 @@ export const MinePanel: React.FC<MinePanelProps> = ({
             </div>
           </div>
 
-          {/* Sneezy Sneez-O-Meter */}
+          {/* Boomer blast meter */}
           <div className="bg-slate-900/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-700/60 flex items-center gap-3">
             <div>
               <div className="text-[11px] text-orange-300 font-semibold mb-1 flex items-center gap-1">
-                <span>🤧 噴嚏精蓄力條</span>
+                <span>🧨 轟轟爆破蓄力條</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-28 h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -273,7 +274,7 @@ export const MinePanel: React.FC<MinePanelProps> = ({
                 onClick={handleTriggerSneeze}
                 className="px-3 py-1 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold text-xs rounded-lg shadow-lg shadow-orange-500/40 animate-pulse hover:scale-105 cursor-pointer"
               >
-                觸發大噴嚏！💥
+                觸發大爆破！💥
               </button>
             )}
           </div>

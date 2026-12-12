@@ -22,8 +22,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onReset,
 }) => {
   const navTabs: { id: 'snow' | 'mine' | 'decor' | 'craft' | 'quests'; label: string; icon: string }[] = [
-    { id: 'snow', label: '白雪公主', icon: '🍎' },
-    { id: 'mine', label: '七矮人礦坑', icon: '⛏️' },
+    { id: 'snow', label: '莉雅公主', icon: '👑' },
+    { id: 'mine', label: '地精礦坑', icon: '⛏️' },
     { id: 'decor', label: '城堡花園布置', icon: '🏰' },
     { id: 'craft', label: '烘焙與背包', icon: '🥧' },
     { id: 'quests', label: '皇家心願清單', icon: '📜' },
@@ -38,7 +38,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <Sparkles className="w-4 h-4 text-slate-950" />
           </div>
           <span className="font-['Cinzel',_serif] text-base md:text-xl font-bold tracking-wide text-amber-300 whitespace-nowrap">
-            迪士尼夢幻星谷
+            星谷礦坑物語
           </span>
         </div>
 

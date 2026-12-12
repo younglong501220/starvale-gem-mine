@@ -29,11 +29,11 @@ export const QuestsPanel: React.FC<QuestsPanelProps> = ({
   };
 
   const defaultStories = [
-    '第 1 頁：穿過濃霧繚繞的夢幻星谷入口，我在閃耀的蘋果樹下遇見了白雪公主。她的歌聲驅散了所有陰霾。',
-    '第 2 頁：七個小矮人揮動著小稿子，熱情地引導我走進七彩寶石礦坑。愛生氣雖然嘴上抱怨，卻默默把最趁手的鐵鎬遞給了我。',
-    '第 3 頁：在城堡後花園砌下了第一座水晶噴泉，小青鳥們在天鵝雕塑上方歡快盤旋，整個花園彷彿甦醒了。',
-    friendshipLv >= 3 ? '第 4 頁：白雪公主親自分享了小木屋祖傳的星光蘋果派秘方，那抹肉桂與紅寶石精華的甘甜，令星谷的夜晚格外溫馨。' : null,
-    friendshipLv >= 5 ? '第 5 頁：金色蘋果神樹在花園中綻放璀璨光華，七個小矮人圍坐在一起大聲歡笑，星谷的魔力已重獲新生！' : null,
+    '第 1 頁：穿過濃霧繚繞的夢幻星谷入口，我在閃耀的蘋果樹下遇見了莉雅公主。她的歌聲驅散了所有陰霾。',
+    '第 2 頁：七位地精礦工揮動著小稿子，熱情地引導我走進七彩寶石礦坑。火石雖然嘴上抱怨，卻默默把最趁手的鐵鎬遞給了我。',
+    '第 3 頁：在城堡後花園砌下了第一座水晶噴泉，小山雀們在天鵝雕塑上方歡快盤旋，整個花園彷彿甦醒了。',
+    friendshipLv >= 3 ? '第 4 頁：莉雅公主親自分享了小木屋祖傳的星光蘋果派秘方，那抹肉桂與紅寶石精華的甘甜，令星谷的夜晚格外溫馨。' : null,
+    friendshipLv >= 5 ? '第 5 頁：金色蘋果神樹在花園中綻放璀璨光華，七位地精礦工圍坐在一起大聲歡笑，星谷的魔力已重獲新生！' : null,
   ].filter(Boolean) as string[];
 
   return (
@@ -43,11 +43,11 @@ export const QuestsPanel: React.FC<QuestsPanelProps> = ({
         <div className="flex items-center gap-2 mb-1">
           <Scroll className="w-5 h-5 text-amber-400" />
           <h2 className="font-['Cinzel',_serif] text-lg md:text-xl font-bold text-amber-200">
-            白雪公主的每日皇家心願 (Royal Wishlist)
+            莉雅公主的每日皇家心願 (Royal Wishlist)
           </h2>
         </div>
         <p className="text-xs md:text-sm text-slate-400">
-          完成白雪公主與星谷居民的委託，可獲得豐厚星光幣與好感度經驗
+          完成莉雅公主與星谷居民的委託，可獲得豐厚星光幣與好感度經驗
         </p>
 
         {/* Quests List */}
@@ -120,7 +120,7 @@ export const QuestsPanel: React.FC<QuestsPanelProps> = ({
           </h3>
         </div>
         <p className="text-xs text-slate-400 mb-4">
-          記錄著你在星谷與白雪公主、七個小矮人共同經歷的每個溫馨時刻
+          記錄著你在星谷與莉雅公主、七位地精礦工共同經歷的每個溫馨時刻
         </p>
 
         <div className="space-y-2.5">

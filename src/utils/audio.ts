@@ -125,7 +125,7 @@ class SoundSystem {
         }
 
         case 'bird': {
-          // Whistling bluebird cheerful chirp
+          // Cheerful bird chirp
           const pitches = [1200, 1500, 1800, 1400, 1900];
           pitches.forEach((p, idx) => {
             const osc = this.ctx!.createOscillator();
@@ -200,7 +200,7 @@ class SoundSystem {
         }
 
         case 'blast': {
-          // Sneezy giant sneeze blast
+          // Boomer giant blast
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sawtooth';

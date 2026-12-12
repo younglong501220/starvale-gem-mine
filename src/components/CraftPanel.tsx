@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { GemType, Recipe } from '../types/game';
 import { GEMS, RECIPES } from '../data/gameData';
 import { sounds } from '../utils/audio';
+import bakeryImg from '../assets/images/cottage_bakery.jpg';
 
 interface CraftPanelProps {
   gems: Record<GemType, number>;
@@ -65,7 +66,7 @@ export const CraftPanel: React.FC<CraftPanelProps> = ({
         {/* Bakery Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center -z-10"
-          style={{ backgroundImage: `url('/src/assets/images/royal_kitchen_bakery_1790692334791.jpg')` }}
+          style={{ backgroundImage: `url(${bakeryImg})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/45 -z-10" />
 
@@ -75,10 +76,10 @@ export const CraftPanel: React.FC<CraftPanelProps> = ({
               ROYAL COTTAGE KITCHEN & BAKERY
             </span>
             <h2 className="font-['Cinzel',_serif] text-xl md:text-2xl font-bold text-amber-200">
-              白雪小木屋烘焙坊與夢幻背包
+              森林小木屋烘焙坊與夢幻背包
             </h2>
             <p className="text-xs md:text-sm text-slate-300 mt-1 max-w-xl leading-relaxed">
-              將在七彩礦坑開採出的純淨寶石結晶，提煉成香甜可口的星光蘋果派、矮人蜂蜜硬糖與皇家千層蛋糕！
+              將在七彩礦坑開採出的純淨寶石結晶，提煉成香甜可口的星光蘋果派、地精蜂蜜硬糖與皇家千層蛋糕！
             </p>
           </div>
 
@@ -212,7 +213,7 @@ export const CraftPanel: React.FC<CraftPanelProps> = ({
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🍯</span>
                 <div>
-                  <div className="font-bold text-slate-200">矮人蜂蜜糖</div>
+                  <div className="font-bold text-slate-200">地精蜂蜜糖</div>
                   <div className="text-[11px] text-amber-400 font-mono">庫存: {honeyCandies}</div>
                 </div>
               </div>
@@ -229,7 +230,7 @@ export const CraftPanel: React.FC<CraftPanelProps> = ({
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🫖</span>
                 <div>
-                  <div className="font-bold text-slate-200">青鳥草本茶</div>
+                  <div className="font-bold text-slate-200">山雀草本茶</div>
                   <div className="text-[11px] text-amber-400 font-mono">庫存: {herbalTeas}</div>
                 </div>
               </div>
@@ -251,7 +252,7 @@ export const CraftPanel: React.FC<CraftPanelProps> = ({
                 </div>
               </div>
               <div className="mt-3 text-[10px] text-slate-400 text-center py-1">
-                (白雪公主專屬尊榮禮品)
+                (莉雅公主專屬尊榮禮品)
               </div>
             </div>
           </div>

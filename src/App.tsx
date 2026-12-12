@@ -7,7 +7,7 @@ import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { TopBar } from './components/TopBar';
 import { StatusBar } from './components/StatusBar';
-import { SnowWhitePanel } from './components/SnowWhitePanel';
+import { PrincessPanel } from './components/PrincessPanel';
 import { MinePanel } from './components/MinePanel';
 import { GardenPanel } from './components/GardenPanel';
 import { CraftPanel } from './components/CraftPanel';
@@ -24,7 +24,7 @@ const defaultState: GameState = {
   coins: 200,
   friendshipLv: 1,
   friendshipExp: 0,
-  selectedDwarfId: 'doc',
+  selectedDwarfId: 'quill',
   sneezyCharge: 0,
   comboCount: 0,
   inventory: {
@@ -457,7 +457,7 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full">
         {activeTab === 'snow' && (
-          <SnowWhitePanel
+          <PrincessPanel
             friendshipLv={gameState.friendshipLv}
             friendshipExp={gameState.friendshipExp}
             pieCount={gameState.inventory.pies}
@@ -558,7 +558,7 @@ export default function App() {
               重新開始星谷童話旅程？
             </h3>
             <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-              這將重置所有開採的寶石、花園擺設、白雪公主好感度與烘焙料理，一切將重回最初的純淨起點。確定要繼續嗎？
+              這將重置所有開採的寶石、花園擺設、莉雅公主好感度與烘焙料理，一切將重回最初的純淨起點。確定要繼續嗎？
             </p>
             <div className="flex items-center justify-end gap-3 mt-6">
               <button
@@ -581,7 +581,7 @@ export default function App() {
       {/* Subtle Footer */}
       <footer className="w-full border-t border-slate-800/80 py-4 px-6 text-center text-xs text-slate-400">
         <div className="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-2">
-          <span>《迪士尼夢幻星谷：白雪公主與七彩寶石礦坑》· 網頁冒險版</span>
+          <span>《星谷礦坑物語：莉雅公主與七彩寶石》· 網頁冒險版</span>
           <span className="text-slate-400 font-serif">願星光與善良常伴心間 ✨</span>
         </div>
       </footer>
