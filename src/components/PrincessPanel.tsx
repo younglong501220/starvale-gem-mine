@@ -109,9 +109,9 @@ export const PrincessPanel: React.FC<PrincessPanelProps> = ({
   ];
 
   return (
-    <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+    <div className="flex flex-col gap-4 sm:gap-6 max-w-4xl mx-auto">
       {/* Princess Lira character stage */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-indigo-950/90 via-slate-900/90 to-purple-950/90 border border-amber-400/30 p-6 md:p-8 shadow-2xl backdrop-blur-md">
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-indigo-950/90 via-slate-900/90 to-purple-950/90 border border-amber-400/30 p-4 sm:p-6 md:p-8 shadow-2xl backdrop-blur-md">
         {/* Fairy Tale Ornamental Background Glow */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
@@ -119,10 +119,10 @@ export const PrincessPanel: React.FC<PrincessPanelProps> = ({
         <div className="relative z-10 flex flex-col items-center text-center">
           {/* Princess Portrait Box */}
           <div className="relative group mb-4">
-            <div className="w-32 h-32 md:w-36 md:h-36 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-rose-300 to-yellow-200 shadow-xl shadow-amber-500/20 animate-pulse">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-rose-300 to-yellow-200 shadow-xl shadow-amber-500/20 animate-pulse">
               <div className="w-full h-full rounded-full bg-gradient-to-b from-rose-100 via-amber-50 to-pink-100 flex flex-col items-center justify-center border-2 border-white/60 relative overflow-hidden">
                 {/* Princess Lira avatar */}
-                <div className="text-5xl md:text-6xl select-none transform transition-transform group-hover:scale-110 duration-300">
+                <div className="text-4xl sm:text-5xl md:text-6xl select-none transform transition-transform group-hover:scale-110 duration-300">
                   👑
                 </div>
                 <div className="absolute bottom-2 text-[10px] tracking-wider text-rose-800 font-bold bg-white/80 px-2 py-0.5 rounded-full shadow-xs">

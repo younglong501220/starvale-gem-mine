@@ -31,7 +31,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header className="w-full bg-slate-900/90 backdrop-blur-md border-b border-amber-500/20 px-4 md:px-8 py-3 transition-colors">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 gap-y-2">
         {/* Zone 1: Single text element wordmark */}
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center shadow-md shadow-amber-500/20">
@@ -42,8 +42,8 @@ export const TopBar: React.FC<TopBarProps> = ({
           </span>
         </div>
 
-        {/* Zone 2: Navigation tabs */}
-        <nav className="flex items-center gap-1 md:gap-2 overflow-x-auto py-1 no-scrollbar">
+        {/* Zone 2: Navigation tabs（手機上換到第二排，四個分頁都看得到） */}
+        <nav className="order-last md:order-none w-full md:w-auto flex items-center justify-between md:justify-start gap-1 md:gap-2 overflow-x-auto py-1 no-scrollbar">
           {navTabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
