@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti';
 import { GemType, Recipe } from '../types/game';
 import { GEMS, RECIPES } from '../data/gameData';
 import { sounds } from '../utils/audio';
-import bakeryImg from '../assets/images/cottage_bakery.jpg';
+import bakeryImg from '../assets/images/cottage_bakery.webp';
 
 interface CraftPanelProps {
   gems: Record<GemType, number>;

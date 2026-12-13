@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti';
 import { Dwarf, GemType } from '../types/game';
 import { DWARFS, GEMS } from '../data/gameData';
 import { sounds } from '../utils/audio';
-import mineCaveImg from '../assets/images/gem_mine_cave.jpg';
+import mineCaveImg from '../assets/images/gem_mine_cave.webp';
 
 interface MinePanelProps {
   stamina: number;
