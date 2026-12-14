@@ -1,6 +1,0 @@
-{
-  "name": "星谷礦坑物語：莉雅公主與七彩寶石",
-  "description": "走入星谷王國！與莉雅公主溫馨互動、組建七位地精礦工探險隊挖掘七彩寶石、打造唯美城堡花園、烘烤星光蘋果派！",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
